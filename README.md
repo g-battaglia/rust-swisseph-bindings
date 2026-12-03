@@ -1,7 +1,7 @@
 # rust-swisseph-bindings
 
 [![crates.io](https://img.shields.io/crates/v/rust-swisseph-bindings.svg)](https://crates.io/crates/rust-swisseph-bindings)
-[![Documentation](https://img.shields.io/docsrs/rust-swisseph-bindings.svg)](https://docs.rs/rust-swisseph-bindings/2.0.0/swisseph_bindings/)
+[![Documentation](https://img.shields.io/docsrs/rust-swisseph-bindings.svg)](https://docs.rs/rust-swisseph-bindings/2.0.1/swisseph_bindings/)
 [![Rust 1.98.1](https://img.shields.io/badge/rust-1.98.1-orange.svg)](rust-toolchain.toml)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
@@ -12,7 +12,7 @@ owned Rust results and validated inputs. The crate compiles the pinned native
 engine, **Swiss Ephemeris 2.10.03**, and serializes access to its shared state.
 
 [Crate](https://crates.io/crates/rust-swisseph-bindings) ·
-[API documentation](https://docs.rs/rust-swisseph-bindings/2.0.0/swisseph_bindings/) ·
+[API documentation](https://docs.rs/rust-swisseph-bindings/2.0.1/swisseph_bindings/) ·
 [Example](examples/basic.rs) ·
 [Releases](https://github.com/g-battaglia/rust-swisseph-bindings/releases)
 
@@ -28,8 +28,7 @@ engine, **Swiss Ephemeris 2.10.03**, and serializes access to its shared state.
 
 ## Install
 
-Version **2.0.0** is prepared for owner publication. After publication, add this
-to your `Cargo.toml`:
+Add the bindings to your `Cargo.toml`:
 
 ```toml
 [dependencies]
@@ -45,8 +44,8 @@ Set `CC` to select the C compiler executable.
 Version 2.0 introduces the typed primary API. Existing 1.x calls move to the
 explicit `global` or `native` namespaces; see the
 [migration and qualification notes](validation/primary-api.md) and
-[changelog](CHANGELOG.md). The versioned documentation link becomes available
-after the owner publishes the crate.
+[changelog](CHANGELOG.md). Version 2.0.1 adds an explicit sidereal mode to the
+versioned degree split.
 
 Compute the Sun's position and speed using Moshier, without external data files:
 
@@ -67,7 +66,7 @@ fn main() -> Result<(), swisseph_bindings::Error> {
 
 See the [full example](examples/basic.rs) for houses with speeds, errors,
 explicit data selection, fallback and event searches. Browse the
-[API documentation](https://docs.rs/rust-swisseph-bindings/2.0.0/swisseph_bindings/)
+[API documentation](https://docs.rs/rust-swisseph-bindings/2.0.1/swisseph_bindings/)
 for individual functions and types.
 
 ## Configuration and ephemeris data
@@ -248,8 +247,8 @@ Swiss/JPL prerequisites, full matrices, sanitizers and package checks.
 
 ## Owner publication
 
-The crate version remains **2.0.0**. From the updated `main` checkout, prepare
-the pinned native dependency and verify the actual Cargo package:
+From the updated `main` checkout, prepare the pinned native dependency
+and verify the Cargo package:
 
 ```sh
 git submodule update --init --checkout -- swisseph
