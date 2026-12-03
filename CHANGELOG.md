@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.1
 
 - Add a call-local sidereal mode for the versioned 2.10.03 degree split.
   The legacy ambient entry point and C arithmetic are preserved.
